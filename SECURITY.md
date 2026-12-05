@@ -10,4 +10,4 @@ immutabledict will receive security updates for each of 1 minor versions within 
 
 If you find a security issue, please do **not** report it through GitHub issues.
 
-Instead, report it directly via email at corenting@gmail.com to coordinate disclosure and the release of fixed versions. Since immutabledict uses [Tidelift](https://tidelift.com/), they will also be notified.
+Instead, report it directly via email at corenting@gmail.com to coordinate disclosure and the release of fixed versions.
