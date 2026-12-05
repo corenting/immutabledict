@@ -6,7 +6,6 @@ from collections import OrderedDict
 from collections.abc import ItemsView, Iterable, Iterator, KeysView, Mapping, ValuesView
 from typing import (
     Any,
-    Optional,
     TypeVar,
     overload,
 )
@@ -26,11 +25,11 @@ class immutabledict(Mapping[_K, _V]):  # noqa: N801
 
     _dict_cls: type[dict[Any, Any]] = dict
     _dict: dict[_K, _V]
-    _hash: Optional[int]
+    _hash: int | None
 
     @classmethod
     def fromkeys(  # noqa: D102
-        cls, seq: Iterable[_K], value: Optional[_V] = None
+        cls, seq: Iterable[_K], value: _V | None = None
     ) -> immutabledict[_K, _V]:
         return cls(cls._dict_cls.fromkeys(seq, value))  # type: ignore[call-overload, arg-type]
 
