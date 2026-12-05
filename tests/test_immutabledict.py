@@ -1,7 +1,7 @@
 import pickle
 import platform
 from io import BytesIO
-from typing import Any, Union
+from typing import Any
 
 import pytest
 
@@ -24,7 +24,7 @@ class TestImmutableDict:
             pass
 
         # Value test
-        my_dict: immutabledict[str, Union[Base, One]] = immutabledict()
+        my_dict: immutabledict[str, Base | One] = immutabledict()
         second_dict: immutabledict[str, Two] = immutabledict({"t": Two()})
         my_dict = second_dict
         assert my_dict == second_dict

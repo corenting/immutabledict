@@ -10,7 +10,7 @@ errors are genuinely produced.
 """
 
 from collections.abc import ItemsView, KeysView, ValuesView
-from typing import Any, Union
+from typing import Any
 
 from immutabledict import ImmutableOrderedDict, immutabledict
 
@@ -43,23 +43,19 @@ class TestImmutableDictTyping:
         _d: immutabledict[str, Any] = immutabledict(a=1, b="hello", c=True)
 
     def test_construct_heterogeneous_mapping(self) -> None:
-        _d: immutabledict[str, Union[int, str]] = immutabledict({"a": 1, "b": "hello"})
+        _d: immutabledict[str, int | str] = immutabledict({"a": 1, "b": "hello"})
 
     def test_construct_heterogeneous_iterable(self) -> None:
-        _d: immutabledict[str, Union[int, str]] = immutabledict(
-            [("a", 1), ("b", "hello")]
-        )
+        _d: immutabledict[str, int | str] = immutabledict([("a", 1), ("b", "hello")])
 
     def test_construct_heterogeneous_keys_mapping(self) -> None:
-        _d: immutabledict[Union[int, str], str] = immutabledict({1: "a", "b": "c"})
+        _d: immutabledict[int | str, str] = immutabledict({1: "a", "b": "c"})
 
     def test_construct_heterogeneous_mapping_and_kwargs(self) -> None:
-        _d: immutabledict[str, Union[int, str]] = immutabledict(
-            {"a": 1, "b": "hello"}, c=2
-        )
+        _d: immutabledict[str, int | str] = immutabledict({"a": 1, "b": "hello"}, c=2)
 
     def test_construct_heterogeneous_iterable_and_kwargs(self) -> None:
-        _d: immutabledict[str, Union[int, str]] = immutabledict(
+        _d: immutabledict[str, int | str] = immutabledict(
             [("a", 1), ("b", "hello")], c=2
         )
 
