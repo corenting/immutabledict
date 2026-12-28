@@ -96,17 +96,19 @@ class immutabledict(Mapping[_K, _V]):  # noqa: N801
         return self._hash
 
     def __or__(self, other: Any) -> immutabledict[_K, _V]:
-        if not isinstance(other, (dict, self.__class__)):
+        if not isinstance(other, (dict, immutabledict)):
             return NotImplemented
         new = dict(self)
         new.update(other)
         return self.__class__(new)
 
     def __ror__(self, other: Any) -> dict[Any, Any]:
-        if not isinstance(other, (dict, self.__class__)):
+        if not isinstance(other, (dict, immutabledict)):
             return NotImplemented
         new = dict(other)
         new.update(self)
+        if isinstance(other, immutabledict):
+            return other.__class__(new)
         return new
 
     def __ior__(self, other: Any) -> immutabledict[_K, _V]:

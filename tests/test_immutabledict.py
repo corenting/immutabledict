@@ -287,3 +287,14 @@ class TestImmutableOrderedDict:
         assert itered_keys[0] == "a"
         assert itered_keys[1] == "b"
         assert itered_keys[2] == "c"
+
+    def test_union_with_immutabledict(self) -> None:
+        ordered: ImmutableOrderedDict[str, str] = ImmutableOrderedDict(
+            {"a": "1", "b": "2"}
+        )
+        plain: immutabledict[str, str] = immutabledict({"b": "B", "c": "3"})
+
+        merged = ordered | plain
+
+        assert isinstance(merged, ImmutableOrderedDict)
+        assert list(merged.items()) == [("a", "1"), ("b", "B"), ("c", "3")]
