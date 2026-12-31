@@ -107,8 +107,6 @@ class immutabledict(Mapping[_K, _V]):  # noqa: N801
             return NotImplemented
         new = dict(other)
         new.update(self)
-        if isinstance(other, immutabledict):
-            return other.__class__(new)
         return new
 
     def __ior__(self, other: Any) -> immutabledict[_K, _V]:
