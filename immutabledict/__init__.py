@@ -10,7 +10,7 @@ from typing import (
     overload,
 )
 
-__version__ = "4.3.1"
+__version__ = "4.3.2"
 
 _K = TypeVar("_K")
 _V = TypeVar("_V", covariant=True)
