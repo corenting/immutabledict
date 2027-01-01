@@ -1,5 +1,9 @@
 # Changelog
 
+## Version 4.3.2
+
+- Fix: keep ImmutableOrderedDict type when unioning with immutabledict. Thanks to [@baimocn](https://github.com/baimocn) for the [PR](https://github.com/corenting/immutabledict/pull/486).
+
 ## Version 4.3.1
 
 - Fix: fix typing issues with pytype/pyrefly. Thanks to [@mfigurnov](https://github.com/mfigurnov) for the [PR](https://github.com/corenting/immutabledict/pull/420).
